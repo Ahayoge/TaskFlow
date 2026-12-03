@@ -1,0 +1,32 @@
+title = "Запуск сайта"
+
+[[tasks]]
+id = "brief"
+title = "Собрать требования"
+hours = 2
+assignee = "Анна"
+stage = "Подготовка"
+
+[[tasks]]
+id = "design"
+title = "Подготовить макет"
+hours = 5
+assignee = "Анна"
+stage = "Разработка"
+depends_on = ["brief"]
+
+[[tasks]]
+id = "content"
+title = "Написать тексты"
+hours = 3
+assignee = "Илья"
+stage = "Разработка"
+depends_on = ["brief"]
+
+[[tasks]]
+id = "publish"
+title = "Опубликовать сайт"
+hours = 1
+assignee = "Илья"
+stage = "Запуск"
+depends_on = ["design", "content"]
