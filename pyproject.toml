@@ -9,13 +9,21 @@ description = "Планировщик проектов с зависимостя
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-dependencies = []
+dependencies = [
+    "fastapi>=0.121,<1",
+    "pydantic>=2.12,<3",
+    "uvicorn>=0.38,<1",
+]
 
 [project.optional-dependencies]
 dev = [
+    "httpx>=0.28,<1",
     "pytest>=8.0",
     "mypy>=1.10",
 ]
+
+[project.scripts]
+taskflow-web = "taskflow.api.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

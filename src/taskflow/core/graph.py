@@ -28,6 +28,10 @@ class TaskGraph:
         except KeyError:
             raise UnknownTaskError(task_id) from None
 
+    def tasks(self) -> tuple[Task, ...]:
+        """Возвращает снимок задач в порядке добавления."""
+        return tuple(self._tasks.values())
+
     def add_task(self, task: Task) -> None:
         if task.id in self._tasks:
             raise DuplicateTaskError(task.id)
