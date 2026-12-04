@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ApiError, request } from "./api";
+import { ProjectPlan } from "./ProjectPlan";
 
-type Task = {
+export type Task = {
   id: string;
   title: string;
   hours: number;
@@ -106,6 +107,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
           ? <p role="status">Загружаем проект…</p>
           : <button onClick={() => void run(load)}>Повторить загрузку</button>)}
         {project && <>
+          <ProjectPlan projectId={project.id} tasks={project.tasks} />
           <section aria-labelledby="task-list">
             <h2 id="task-list">Задачи</h2>
             {project.tasks.length === 0 && <p>Задач пока нет.</p>}

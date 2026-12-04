@@ -41,3 +41,20 @@ nav a, h2 a { color: #254fb6; text-underline-offset: .2em; }
 .dependencies label { display: flex; align-items: baseline; gap: .5rem; overflow-wrap: anywhere; }
 .dependencies input[type="checkbox"] { flex: 0 0 auto; }
 .dependencies p { margin: 0; }
+.project-plan { margin-bottom: 1.25rem; }
+.project-plan summary { font-weight: 700; cursor: pointer; }
+.plan-content h2 { margin-top: 1.2rem; }
+.plan-content p { margin: .4rem 0 .75rem; overflow-wrap: anywhere; }
+.waves li { margin-bottom: .35rem; overflow-wrap: anywhere; }
+.chart-scroll { overflow: auto; border: 1px solid #d5deec; border-radius: .5rem; }
+.chart-scroll svg { display: block; }
+.graph-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .875rem; }
+.critical-text { color: #982328; }
+.gantt { width: 100%; min-width: 33rem; border-collapse: collapse; text-align: left; }
+.gantt th, .gantt td { padding: .5rem .75rem; border-bottom: 1px solid #d5deec; }
+.gantt tbody th { overflow-wrap: anywhere; }
+.gantt td:last-child { width: 48%; padding-inline: 1rem; }
+.gantt-track { position: relative; background: #eaf0fa; border-radius: .25rem; height: 1.25rem; }
+.gantt-bar { position: absolute; inset-block: .2rem; background: #3260cf; border-radius: .2rem; min-width: 2px; }
+.gantt-bar.critical { background: #ad292f; }
+.gantt-bar.milestone { inset-block: .35rem; min-width: .55rem; transform: translateX(-50%) rotate(45deg); }
