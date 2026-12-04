@@ -18,6 +18,7 @@ data/
 
 # Frontend
 node_modules/
+.pnpm-store/
 frontend/dist/
 
 # IDE / ОС
