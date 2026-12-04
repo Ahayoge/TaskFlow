@@ -30,3 +30,14 @@ button:disabled { opacity: .58; cursor: default; }
 .empty { margin-top: 1rem; text-align: center; }
 .empty p { margin: .4rem 0 0; color: #4a5b74; }
 .panel + button { margin-top: 1rem; }
+nav { margin-bottom: .75rem; }
+nav a, h2 a { color: #254fb6; text-underline-offset: .2em; }
+.projects h3, .projects p { margin: 0; overflow-wrap: anywhere; }
+.projects p { color: #4a5b74; }
+#task-form form > fieldset { border: 0; padding: 0; margin: .75rem 0 0; min-width: 0; }
+.task-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: .75rem; }
+.task-fields input { display: block; width: 100%; margin-top: .25rem; }
+.dependencies { border: 1px solid #d5deec; border-radius: .5rem; margin: .5rem 0 1rem; min-width: 0; }
+.dependencies label { display: flex; align-items: baseline; gap: .5rem; overflow-wrap: anywhere; }
+.dependencies input[type="checkbox"] { flex: 0 0 auto; }
+.dependencies p { margin: 0; }

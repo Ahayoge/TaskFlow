@@ -1,20 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { createRoot } from "react-dom/client";
+import { request } from "./api";
+import { ProjectPage } from "./ProjectPage";
 import "./style.css";
 
 type Project = { id: string; title: string };
-
-async function request(path = "", options?: RequestInit): Promise<Response> {
-  const response = await fetch(`/api/projects${path}`, options);
-  if (!response.ok) {
-    const body = await response.json().catch(() => null);
-    throw new Error(typeof body?.detail === "string"
-      ? body.detail
-      : `Запрос не выполнен (HTTP ${response.status}).`);
-  }
-  return response;
-}
 
 function App() {
   const [projects, setProjects] = useState<Project[] | null>(null);
@@ -115,7 +106,7 @@ function App() {
             : <ul className="projects">
               {projects.map((project) => (
                 <li key={project.id}>
-                  <h2>{project.title}</h2>
+                  <h2><a href={`/projects/${project.id}`}>{project.title}</a></h2>
                   <div className="actions">
                     <a className="button" href={`/api/projects/${project.id}/export`}>Скачать TOML</a>
                     <button className="danger" disabled={busy} onClick={() => void remove(project)}>Удалить</button>
@@ -128,4 +119,7 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+const projectRoute = /^\/projects\/([\da-f-]+)\/?$/i.exec(window.location.pathname);
+createRoot(document.getElementById("root")!).render(
+  projectRoute ? <ProjectPage projectId={projectRoute[1]} /> : <App />,
+);

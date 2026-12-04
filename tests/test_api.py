@@ -66,3 +66,16 @@ def test_import_and_export_toml(tmp_path: Path) -> None:
         restored = client.post(url, content=exported.content, headers=headers)
         assert restored.status_code == 201
         assert restored.json()["tasks"] == project["tasks"]
+
+
+def test_task_query_keeps_id_that_would_be_normalized_in_url_path(tmp_path: Path) -> None:
+    with TestClient(create_app(tmp_path)) as client:
+        project = client.post("/api/projects", json={"title": "Проект"}).json()
+        tasks = f"/api/projects/{project['id']}/tasks"
+        assert client.post(tasks, json={"id": "..", "title": "Задача", "hours": 1}).status_code == 201
+        edited = client.put(tasks, params={"task_id": ".."}, json={"title": "Новая", "hours": 2})
+        assert edited.status_code == 200
+        assert edited.json()["tasks"][0]["id"] == ".."
+        removed = client.delete(tasks, params={"task_id": ".."})
+        assert removed.status_code == 200
+        assert removed.json()["tasks"] == []

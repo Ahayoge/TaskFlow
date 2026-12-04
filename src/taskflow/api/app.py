@@ -127,10 +127,12 @@ def create_app(data_directory: Path = Path("data")) -> FastAPI:
         return edit_tasks(project_id, lambda graph: graph.add_task(body.to_task(body.id)))
 
     @app.put("/api/projects/{project_id}/tasks/{task_id:path}")
+    @app.put("/api/projects/{project_id}/tasks")
     def update_task(project_id: UUID, task_id: str, body: TaskWrite) -> ProjectView:
         return edit_tasks(project_id, lambda graph: graph.replace_task(body.to_task(task_id)))
 
     @app.delete("/api/projects/{project_id}/tasks/{task_id:path}")
+    @app.delete("/api/projects/{project_id}/tasks")
     def delete_task(project_id: UUID, task_id: str) -> ProjectView:
         return edit_tasks(project_id, lambda graph: graph.remove_task(task_id))
 
