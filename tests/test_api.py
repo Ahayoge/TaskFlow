@@ -1,8 +1,41 @@
+import csv
+from io import StringIO
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
 from taskflow.api.app import create_app
+
+
+def test_workload_report_and_csv(tmp_path: Path) -> None:
+    with TestClient(create_app(tmp_path)) as client:
+        project = client.post("/api/projects", json={"title": "Проект"}).json()
+        url = f"/api/projects/{project['id']}"
+        assert client.get(f"{url}/report").json() == {"assignees": [], "stages": [], "waves": []}
+        assert client.post(f"{url}/tasks", json={
+            "id": "a", "title": "Первая", "hours": 1.5, "assignee": "=Анна", "stage": "Этап",
+        }).status_code == 201
+        assert client.post(f"{url}/tasks", json={
+            "id": "b", "title": "Вторая", "hours": 2, "assignee": "=Анна", "stage": "Этап",
+            "depends_on": ["a"],
+        }).status_code == 201
+        report = client.get(f"{url}/report")
+        assert report.status_code == 200
+        assert report.json() == {
+            "assignees": [{"group": "=Анна", "tasks": 2, "hours": 3.5}],
+            "stages": [{"group": "Этап", "tasks": 2, "hours": 3.5}],
+            "waves": [
+                {"group": "1", "tasks": 1, "hours": 1.5},
+                {"group": "2", "tasks": 1, "hours": 2.0},
+            ],
+        }
+        exported = client.get(f"{url}/report.csv")
+        assert exported.status_code == 200
+        assert exported.headers["Content-Type"].startswith("text/csv")
+        assert exported.headers["Content-Disposition"].endswith('-report.csv"')
+        rows = list(csv.DictReader(StringIO(exported.content.decode("utf-8-sig"))))
+        assert rows[0] == {"dimension": "assignee", "group": "'=Анна", "tasks": "2", "hours": "3.5"}
+        assert [row["dimension"] for row in rows] == ["assignee", "stage", "wave", "wave"]
 
 
 def test_project_lifecycle(tmp_path: Path) -> None:

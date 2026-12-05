@@ -43,6 +43,10 @@ nav a, h2 a { color: #254fb6; text-underline-offset: .2em; }
 .dependencies p { margin: 0; }
 .project-plan { margin-bottom: 1.25rem; }
 .project-plan summary { font-weight: 700; cursor: pointer; }
+.report-table { margin-top: .75rem; }
+.report-table .gantt { min-width: 16rem; }
+.report-table caption { text-align: left; padding: .5rem .75rem; font-weight: 700; }
+.report-table .gantt td:last-child { width: auto; }
 .plan-content h2 { margin-top: 1.2rem; }
 .plan-content p { margin: .4rem 0 .75rem; overflow-wrap: anywhere; }
 .waves li { margin-bottom: .35rem; overflow-wrap: anywhere; }

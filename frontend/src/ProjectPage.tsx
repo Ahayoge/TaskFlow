@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ApiError, request } from "./api";
 import { ProjectPlan } from "./ProjectPlan";
+import { ProjectReport } from "./ProjectReport";
 
 export type Task = {
   id: string;
@@ -15,6 +16,7 @@ type Project = { id: string; title: string; tasks: Task[] };
 
 export function ProjectPage({ projectId }: { projectId: string }) {
   const [project, setProject] = useState<Project | null>(null);
+  const [revision, setRevision] = useState(0);
   const [editing, setEditing] = useState<Task | null>(null);
   const [formKey, setFormKey] = useState(0);
   const [busy, setBusy] = useState(true);
@@ -71,6 +73,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
         body: JSON.stringify(body),
       });
       setProject(await response.json());
+      setRevision((value) => value + 1);
       selectTask(null);
       setStatus(editing ? "Изменения сохранены." : "Задача добавлена.");
     });
@@ -85,6 +88,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
     await run(async () => {
       const response = await request(taskEndpoint(task.id), { method: "DELETE" });
       setProject(await response.json());
+      setRevision((value) => value + 1);
       if (editing?.id === task.id) selectTask(null);
       setStatus("Задача удалена.");
     });
@@ -108,6 +112,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
           : <button onClick={() => void run(load)}>Повторить загрузку</button>)}
         {project && <>
           <ProjectPlan projectId={project.id} tasks={project.tasks} />
+          <ProjectReport projectId={project.id} revision={revision} />
           <section aria-labelledby="task-list">
             <h2 id="task-list">Задачи</h2>
             {project.tasks.length === 0 && <p>Задач пока нет.</p>}

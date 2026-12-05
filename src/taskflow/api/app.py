@@ -29,6 +29,7 @@ from taskflow.core.exceptions import (
 from taskflow.core.graph import TaskGraph
 from taskflow.core.iterators import WaveIterator
 from taskflow.core.scheduler import critical_path
+from taskflow.core.reports import WorkloadReport, report_csv, workload_report
 from taskflow.storage.project import Project, project_data
 from taskflow.storage.repository import ProjectNotFoundError, ProjectRepository, ProjectStorageError
 from taskflow.storage.toml_format import export_toml, import_toml
@@ -149,6 +150,20 @@ def create_app(data_directory: Path = Path("data")) -> FastAPI:
             waves=list(WaveIterator(graph)),
             duration_hours=duration,
             critical_path=path,
+        )
+
+    @app.get("/api/projects/{project_id}/report", response_model=None)
+    def get_report(project_id: UUID) -> WorkloadReport:
+        with projects_lock:
+            project = repository.get(project_id)
+        return workload_report(project.graph())
+
+    @app.get("/api/projects/{project_id}/report.csv")
+    def download_report(project_id: UUID) -> Response:
+        return Response(
+            "\ufeff" + report_csv(get_report(project_id)),
+            media_type="text/csv",
+            headers={"Content-Disposition": f'attachment; filename="{project_id}-report.csv"'},
         )
 
     return app
